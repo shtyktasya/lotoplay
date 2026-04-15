@@ -1,0 +1,894 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Навігація */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(18, 18, 18, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -2px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: none;
+}
+
+.btn-burger {
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+  border: none;
+  margin-left: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(90deg, #111827, #2a0f1c);
+  color: #aeb3be;
+  z-index: 9999;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  padding: 20px;
+  display: none;
+}
+
+.mobile-menu.is-open {
+  transform: translateX(0);
+  display: block;
+}
+
+.mobile-btn-close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10000;
+  color: #aeb3be;
+  font-size: 28px;
+}
+
+.mobile-btn-close:hover {
+  opacity: 0.7;
+}
+
+.btn-close-icon {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.mobile-menu .logo {
+  font-size: 32px;
+  font-weight: 900;
+  color: #aeb3be;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.mobile-list {
+  list-style: none;
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-size: 22px;
+}
+
+.mobile-list a {
+  color: #aeb3be;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.mobile-list a:hover {
+  color: #ffeb3b;
+}
+
+.btn-close-icon {
+  color: #aeb3be;
+}
+
+.mobile-list a:active {
+  color: #8668c7;
+}
+
+/* Hero */
+
+.hero {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)),
+    url("/images/background-image.webp") center/cover no-repeat;
+
+  min-height: auto;
+  padding: 120px 20px 60px;
+  text-align: left;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2),
+    rgba(0, 0, 0, 0.7)
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+
+  color: white;
+}
+
+.hero-title {
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  font-size: 36px;
+}
+
+.hero-subtitle {
+  font-weight: 600;
+  margin-bottom: 28px;
+  font-size: 20px;
+}
+
+.hero-description {
+  line-height: 1.55;
+
+  margin: 0 auto 32px;
+  opacity: 0.95;
+}
+
+.hero-highlight {
+  margin: 0 auto 48px;
+
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.hero-description,
+.hero-highlight {
+  font-size: 16px;
+}
+.word-blue {
+  color: #4dd2ff;
+  font-weight: 500;
+}
+.hero-btn {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: 100%;
+  background: #ffeb3b;
+  color: #000;
+  box-shadow: 0 8px 25px rgba(255, 235, 59, 0.35);
+  transition: all 0.3s ease;
+  padding: 18px 42px;
+}
+
+.hero-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 35px rgba(255, 235, 59, 0.5);
+}
+
+.btn {
+  display: inline-block;
+  padding: 18px 48px;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 14px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-yellow {
+  background: #ffeb3b;
+  color: #000;
+}
+
+.btn-yellow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 235, 59, 0.4);
+}
+
+.ticket-btn {
+  background: #e6392e;
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 17px;
+  transition: all 0.3s;
+}
+
+.ticket-btn:hover {
+  background: #ff4d44;
+  transform: translateY(-2px);
+}
+
+/* Секції */
+
+section {
+  padding: 60px 20px;
+}
+.section-title {
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 60px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+}
+
+/* ==================== НАЙБЛИЖЧІ КОНЦЕРТИ ==================== */
+.concerts-section {
+  background: #0a0a0a;
+  padding: 120px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  font-size: 32px;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+/* Таблиця концертів */
+.concerts-table {
+  background: #1e1b29;
+  border-radius: 16px;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  overflow-x: auto;
+}
+
+.concerts-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.title-concerts {
+  font-weight: 700px;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  padding: 28px 30px;
+}
+.concerts-table th {
+  background: #1e1b29;
+  padding: 28px 30px;
+  text-align: left;
+  font-size: 19px;
+  font-weight: 700;
+  color: #aeb3be;
+
+  letter-spacing: 0.5px;
+}
+
+.concerts-table td {
+  padding: 28px 30px;
+  border-top: 1px solid #252a34;
+  font-size: 19px;
+  color: #e7e7e7;
+}
+
+.concert-place {
+  font-weight: 500;
+  color: white;
+}
+
+tbody tr:not(:last-child) {
+  background-color: #151821;
+}
+
+.concert-action {
+  text-align: right;
+  padding-right: 40px;
+}
+
+.ticket-btn {
+  background: #f82c56;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.ticket-btn:hover {
+  background: #ff4d44;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(230, 57, 46, 0.4);
+}
+
+/* Учасники */
+.members-grid {
+  display: flex;
+
+  margin: 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.member-card {
+  background: #151821;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.4s;
+  border: 1px solid #292e39;
+  width: 100%;
+  max-width: 320px;
+}
+
+.member-card:hover {
+  transform: translateY(-15px);
+}
+
+.member-card img {
+  width: 100%;
+  height: 228px;
+  object-fit: cover;
+}
+
+.member-info {
+  padding: 25px;
+  text-align: left;
+  height: 42px;
+  display: flex;
+  align-items: center;
+}
+
+.member-info p {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #aeb3be;
+}
+
+/* Історія */
+.story {
+  padding: 80px 0;
+  background: linear-gradient(90deg, #0b1120, #111827, #2a0f1c);
+  color: #fff;
+}
+.container-story {
+  margin-left: 372px;
+}
+
+.title-story {
+  text-align: left;
+}
+.story-content {
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.story-text {
+  flex: 1;
+  text-align: left;
+  width: 100%;
+}
+
+.story-text p {
+  margin-bottom: 18px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+.story-image {
+  flex: 1;
+}
+
+.story-image img {
+  width: 440px;
+  height: 202px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: auto;
+}
+
+.contact-section {
+  background: linear-gradient(90deg, #2a0f1c, #111827, #0b1120);
+  color: #fff;
+
+  border: transparent;
+}
+
+.contact-section::before {
+  content: "";
+
+  height: 1px;
+  background: linear-gradient(to right, transparent, #ff3366, transparent);
+  opacity: 0.3;
+}
+
+.contact-content {
+  margin: 0 auto;
+  display: flex;
+  gap: 40px;
+  flex-direction: column;
+}
+
+.contact-title {
+  margin-bottom: 32px;
+}
+
+.section-subtitle {
+  font-size: 1.25rem;
+  color: #aaa;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+/* Форма */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.form-row {
+  display: grid;
+
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  color: #aaa;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  background: #151821;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #fff;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+}
+.form-group input.error,
+.form-group textarea.error {
+  border-color: #ff3366 !important;
+  box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.2);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #ff3366;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 4px rgba(255, 51, 102, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+/* Кнопка */
+.submit-btn {
+  background: #f82c56;
+  color: white;
+  border: none;
+  padding: 18px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background: #ff1a4d;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(255, 51, 102, 0.4);
+}
+
+/* Карта */
+.map-container {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+  border: 22px solid #151821;
+  width: 100%;
+  height: 250px;
+}
+
+.map-info {
+  padding: 25px;
+  text-align: left;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  background-color: #151821;
+}
+
+.map-info p {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #fff;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Модальне вікно */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #1f1f1f;
+  max-width: 480px;
+  width: 90%;
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 36px;
+  cursor: pointer;
+  color: #999;
+}
+
+.modal-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #ffeb3b;
+}
+
+.footer {
+  background: #0a0a0a;
+  color: #fff;
+  padding: 60px 5% 40px;
+  position: relative;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  flex-direction: column;
+  text-align: center;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-copyright {
+  font-size: 15px;
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* Контакти в одному рядку */
+.contact-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-email,
+.footer-phone {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.footer-email:hover,
+.footer-phone:hover {
+  color: #ff3366;
+}
+
+.separator {
+  color: #555;
+  font-size: 18px;
+  opacity: 0.6;
+}
+
+/* Соціальні мережі */
+.footer-right {
+  text-align: right;
+}
+
+.social-links {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+}
+
+.social-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Лінія-розділювач */
+.footer-divider {
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 51, 102, 0.4),
+    transparent
+  );
+}
+
+@media only screen and (min-width: 768px) {
+  section {
+    padding: 80px 40px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .hero-title {
+    font-size: 56px;
+  }
+
+  .hero-description {
+    font-size: 18px;
+  }
+  .hero-btn {
+    width: 320px;
+  }
+
+  .members-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .member-card {
+    width: 45%;
+  }
+
+  .story-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .story-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .contact-content {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .map-container {
+    height: 292px;
+    width: 514px;
+  }
+}
+
+/* Styles for Desktop devices */
+@media only screen and (min-width: 1440px) {
+  .nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover {
+    color: #ffeb3b;
+  }
+  .btn-burger {
+    display: none;
+  }
+  section {
+    padding: 100px 372px;
+  }
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-title {
+    font-size: 56px;
+  }
+  .hero-subtitle {
+    font-size: 20px;
+  }
+  .hero-description,
+  .hero-highlight {
+    font-size: 20px;
+  }
+
+  .concerts-table {
+    overflow: hidden;
+  }
+  .members-grid {
+    display: flex;
+
+    gap: 90px;
+
+    align-items: flex-start;
+    flex-direction: row;
+  }
+  .member-card {
+    width: 296px;
+  }
+  .story-content {
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 0;
+  }
+  .story-text {
+    width: 718px;
+  }
+  .title1 {
+    width: 1146px;
+  }
+  .story-image img {
+    width: 440px;
+    height: 202px;
+  }
+  .contact-content {
+    margin: 0 auto;
+    display: flex;
+    gap: 40px;
+    flex-direction: row;
+  }
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .map-info p {
+    font-size: 20px;
+    text-align: start;
+  }
+  .footer-content {
+    flex-direction: row;
+  }
+  .social-links {
+    justify-content: flex-end;
+  }
+}

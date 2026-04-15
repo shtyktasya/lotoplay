@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Гурт «Грим та Грім» — офіційний сайт. Концерти, квитки, учасники, історія." />
+  <title>Гурт «Грим та Грім» — Рок, який гримить!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Навігація -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">G&G</div>
+
+        <ul class="nav-links">
+          <li><a href="#story">Про гурт</a></li>
+          <li><a href="#concerts">Концерти</a></li>
+          <li><a href="#members">Галерея</a></li>
+          <li><a href="#contact">Контакти</a></li>
+        </ul>
+
+        <button class="btn-burger" type="button" id="btnBurger">
+          <svg width="24" height="24" fill="white">
+            <use href="/images/icons/sprite.svg#icon-burger-menu"></use>
+          </svg>
+        </button>
+      </nav>
+    </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="logo">G&G</div>
+      <button class="mobile-btn-close" type="button" id="mobileClose">
+        <svg width="28" height="28" fill="white">
+          <use href="/images/icons/sprite.svg#icon-close-btn"></use>
+        </svg>
+      </button>
+      <ul class="mobile-list">
+        <li><a href="#story">Про гурт</a></li>
+        <li><a href="#concerts">Концерти</a></li>
+        <li><a href="#members">Галерея</a></li>
+        <li><a href="#contact">Контакти</a></li>
+      </ul>
+    </div>
+    </header>
+    <main>
+      <!-- Hero -->
+      <section id="hero" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">Гурт «Грим та Грім»</h1>
+            <p class="hero-subtitle">Справжній український рок, який гуркоче в серці.</p>
+            <p class="hero-description">
+              «Грим та Грім» — це поєднання
+              <span class="word-blue">потужних</span> гітарних рифів, чесних текстів
+              і вибухової енергії сцени. Ми граємо для тих, хто цінує живий звук,
+              свободу та силу музики.
+            </p>
+            
+            <p class="hero-highlight">
+              <span class="word-blue">Наші концерти</span> — це завжди контакт з
+              залом, драйв і емоції. Приєднуйся до нас на найближчих виступах і
+              відчуй цей саунд наживо!
+            </p>
+            <button class="btn btn-yellow hero-btn" onclick="openTicketModal('Головний концерт', 'Сьогодні!')">
+              ЗАМОВИТИ КВИТОК
+            </button>
+          </div>
+        </div>
+      </section>
+    
+    <!-- Концерти -->
+    <section id="concerts" class="concerts-section">
+      <div class="container">
+        <h2 class="section-title">Найближчі концерти</h2>
+        <div class="concerts-table">
+          <table>
+            <thead>
+              <tr class="tr-title">
+                <h2 class="title-concerts">Найближчі концерти</h2>
+              </tr>
+              <tr>
+                <th>Місто / Заклад</th>
+                <th>К-сть місць</th>
+                <th>Дата і час</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="concert-place">Київ — Docker-G Pub</td>
+                <td class="concert-place">250</td>
+                <td class="concert-place">25.10.2025, 19:00</td>
+                <td class="concert-action">
+                  <button class="ticket-btn" onclick="
+                                openTicketModal(
+                                  'Київ — Docker-G Pub',
+                                  '25.10.2025 о 19:00',
+                                )
+                              ">
+                    Замовити квиток
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="concert-place">Львів — IFESTRepublic</td>
+                <td class="concert-place">400</td>
+                <td class="concert-place">01.11.2025, 20:00</td>
+                <td class="concert-action">
+                  <button class="ticket-btn" onclick="
+                                openTicketModal(
+                                  'Львів — IFESTRepublic',
+                                  '01.11.2025 о 20:00',
+                                )
+                              ">
+                    Замовити квиток
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="concert-place">Одеса — Зелен театр</td>
+                <td class="concert-place">700</td>
+                <td class="concert-place">09.11.2025, 19:30</td>
+                <td class="concert-action">
+                  <button class="ticket-btn" onclick="
+                                openTicketModal(
+                                  'Одеса — Зелен театр',
+                                  '09.11.2025 о 19:30',
+                                )
+                              ">
+                    Замовити квиток
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="concert-place">Харків — ArtZavod</td>
+                <td class="concert-place">500</td>
+                <td class="concert-place">16.11.2025, 19:00</td>
+                <td class="concert-action">
+                  <button class="ticket-btn" onclick="
+                                openTicketModal('Харків — ArtZavod', '16.11.2025 о 19:00')
+                              ">
+                    Замовити квиток
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div> 
+      </div>
+    </section>
+    
+<!-- Учасники -->
+<section id="members">
+  <div class="container">
+    <h2 class="section-title">Учасники гурту</h2>
+    <div class="members-grid">
+      <div class="member-card">
+        <img src="/images/guitar.webp" alt="Кролик — гітарист" loading="lazy" />
+        <div class="member-info">
+          <p>Максим - гітара</p>
+        </div>
+      </div>
+      <div class="member-card">
+        <img src="/images/solist.webp" alt="Грім — вокаліст" loading="lazy" />
+        <div class="member-info">
+          <p>Олена - вокал</p>
+        </div>
+      </div>
+      <div class="member-card">
+        <img src="/images/drummer.webp" alt="Та — басист" loading="lazy" />
+        <div class="member-info">
+          <p>Тарас - барабани</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+   
+<!-- Історія -->
+<section id="story" class="story">
+  <div class="container">
+    <h2 class="section-title title-story">Наша історія</h2>
+    <div class="story-content">
+      <div class="story-text">
+        <p>
+          «Грим та Грім» народився з бажання створювати музику, яка
+          відчувається серцем. Ми почали свій шлях у маленькій студії в центрі
+          Києва, де кожен акорд, кожне слово було наповнене емоціями та
+          переживаннями. Це було місце, де народжувались наші перші пісні, де
+          ми вчились грати разом як єдиний організм.
+        </p>
+        <p>
+          За роки нашої діяльності ми виступили на десятках сцен, від
+          невеликих клубів до великих фестивалів. Наша музика — це поєднання
+          традиційного року з сучасними елементами, що робить її унікальною та
+          впізнаваною. Ми не боїмось експериментувати з звуком, додаючи
+          електронні елементи або народні інструменти.
+        </p>
+        <p class="title1">
+          Кожен наш виступ — це не просто концерт, а справжня подія, де ми
+          ділимося своєю енергією з глядачами та створюємо неповторну
+          атмосферу. Ми віримо, що музика має силу обʼєднувати людей,
+          створювати спільноти та надихати на зміни.
+        </p>
+        <p class="title1">
+          Наш колектив складається з досвідчених музикантів, кожен з яких
+          привносить свій унікальний стиль та бачення. Максим створює
+          неймовірні гітар рифи, Олена зачаровує своїм вокалом, а Тарас тримає
+          ритм, який змушує серця битися в унісон з музикою.
+        </p>
+      </div>
+      <div class="story-image">
+        <img src="/images/concert.webp" alt="Концерт гурту" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+    
+<!-- Контакти -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <h2 class="section-title">Зв’яжіться з нами</h2>
+    <p class="section-subtitle">Хочеш заказати виступ або маєш питання? Пиши!</p>
+
+    <div class="contact-content">
+      <div class="contact-form-wrapper">
+        <form id="contactForm" class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Ім’я</label>
+              <input type="text" id="name" placeholder="Ваше ім’я" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Повідомлення</label>
+            <textarea id="message" rows="5" placeholder="Розкажи про свій ідеї..." required></textarea>
+          </div>
+          
+          <button type="submit" class="btn submit-btn">Відправити</button>
+        </form>
+      </div>
+      <div class="contact-map-wrapper">
+        <div class="map-container">
+          <div class="map-info">
+            <p>Наше місцезнаходження</p>
+          </div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2039.123!2d30.523!3d50.45!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4b9a5c5e5e5e5%3A0x5e5e5e5e5e5e5e5e!2sKyiv%2C%20Ukraine!5e0!3m2!1suk!2sua!4v1690000000000"
+            width="514px" height="100%" style="border: 0" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-left">
+            <p class="footer-copyright">
+              © 2025 «Грім та Грім». Всі права захищені.
+            </p>
+          
+            <div class="contact-info">
+              <a href="mailto:booking@lotoplay.com" class="footer-email">
+                booking@lotoplay.com
+              </a>
+              <span class="separator">•</span>
+              <a href="tel:+380991234567" class="footer-phone">
+                +38 (099) 123-45-67
+              </a>
+            </div>
+          </div>
+          
+          <!-- Права колонка: соціальні мережі -->
+          <div class="footer-right">
+            <div class="social-links">
+              <a href="#" target="_blank">Instagram</a>
+              <a href="#" target="_blank">YouTube</a>
+              <a href="#" target="_blank">Facebook</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+    </footer>
+ 
+    <!-- Modal -->
+    <div class="modal" id="ticketModal">
+      <div class="modal-content">
+        <span class="modal-close" id="modalClose">×</span>
+        <h2 class="modal-title" id="modalTitle">Замовлення квитка</h2>
+        <p id="modalDescription" style="font-size: 20px; margin: 20px 0"></p>
+      
+        <button onclick="simulateGetRequest()" class="btn btn-yellow" style="width: 100%; margin-top: 20px">
+          ПІДТВЕРДИТИ ЗАМОВЛЕННЯ
+        </button>
+      </div>
+    </div>
+    
+    <script src="script.js"></script>
+    </body>
+    
+    </html>
+
+   
